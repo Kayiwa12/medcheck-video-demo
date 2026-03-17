@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>MedCheck Video Call Demo</title>
+  <style>
+    body { margin: 0; display: flex; justify-content: center; align-items: center; height: 100vh; background: #111; }
+    video { width: 90%; max-width: 600px; border-radius: 12px; }
+  </style>
+</head>
+<body>
+  <video id="localVideo" autoplay playsinline></video>
+
+  <script>
+    async function start() {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+        document.getElementById('localVideo').srcObject = stream;
+      } catch (err) {
+        console.error('Error accessing media devices.', err);
+      }
+    }
+    start();
+  </script>
+</body>
+</html>
